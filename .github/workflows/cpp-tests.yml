@@ -1,0 +1,28 @@
+name: C++ Vector Assignment Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Install g++
+        run: sudo apt-get update && sudo apt-get install -y g++
+
+      - name: Compile C++ Program
+        run: g++ -std=c++17 -Wall -Werror -o main main.cpp
+
+      - name: Run Test 1
+        run: |
+          ./main < tests/input1.txt > result1.txt
+          diff -w result1.txt tests/output1.txt
+
+      - name: Run Test 2
+        run: |
+          ./main < tests/input2.txt > result2.txt
+          diff -w result2.txt tests/output2.txt
